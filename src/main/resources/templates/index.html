@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity3">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Design</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            overflow-y: hidden;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 20px;
+            background-color: #f8f9fa;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar .navbar-brand img {
+            width: 80px;
+            height: 50px;
+        }
+
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar ul li {
+            margin-left: 20px;
+        }
+
+        .navbar ul li a {
+            text-decoration: none;
+            color: #000;
+            font-weight: bold;
+            padding: 5px 10px;
+            transition: background-color 0.3s;
+        }
+
+        .navbar ul li a:hover {
+            background-color: #ddd;
+            border-radius: 5px;
+        }
+
+        /* Carousel Styling */
+        .carousel {
+            position: relative;
+            width: 100%;
+            height: 520px;
+            overflow: hidden;
+        }
+
+        .carousel-images {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .carousel-images img {
+            width: 100%;
+            height: 520px;
+            object-fit: cover;
+        }
+
+        .carousel-buttons {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+        }
+
+        .carousel-buttons button {
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            font-size: 18px;
+            border-radius: 50%;
+        }
+
+        .carousel-buttons button:hover {
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        .carousel-indicators {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+        }
+
+        .carousel-indicators div {
+            width: 10px;
+            height: 10px;
+            background-color: rgba(255, 255, 255, 0.5);
+            margin: 0 5px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .carousel-indicators .active {
+            background-color: white;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="navbar-brand">
+        <img th:src="@{/images/logo.png}" src="../static/images/logo.png" alt="Logo">
+    </div>
+    <ul>
+        <li><a th:href="@{/}" href="#">Home</a></li>
+        <li><a th:href="@{/shop}" href="#">Shop</a></li>
+        <li><a sec:authorize="isAnonymous()" th:href="@{/admin}" href="#">Admin</a></li>
+    </ul>
+</nav>
+
+<div class="carousel" id="carousel">
+    <div class="carousel-images">
+        <img src="images/image3.jpg" alt="Image 1">
+        <img src="images/image2.jpg" alt="Image 2">
+        <img src="images/image4.jpg" alt="Image 3">
+        <img src="images/image5.jpg" alt="Image 4">
+    </div>
+    <div class="carousel-buttons">
+        <button id="prev">&#10094;</button>
+        <button id="next">&#10095;</button>
+    </div>
+    <div class="carousel-indicators">
+        <div class="active" data-index="0"></div>
+        <div data-index="1"></div>
+        <div data-index="2"></div>
+        <div data-index="3"></div>
+    </div>
+</div>
+
+<script>
+    const carousel = document.getElementById('carousel');
+    const images = carousel.querySelector('.carousel-images');
+    const indicators = carousel.querySelectorAll('.carousel-indicators div');
+    let index = 0;
+
+    function showSlide(newIndex) {
+        index = newIndex;
+        images.style.transform = `translateX(-${index * 100}%)`;
+        indicators.forEach((indicator, i) => {
+            indicator.classList.toggle('active', i === index);
+        });
+    }
+
+    document.getElementById('prev').addEventListener('click', () => {
+        const newIndex = (index - 1 + indicators.length) % indicators.length;
+        showSlide(newIndex);
+    });
+
+    document.getElementById('next').addEventListener('click', () => {
+        const newIndex = (index + 1) % indicators.length;
+        showSlide(newIndex);
+    });
+
+    indicators.forEach(indicator => {
+        indicator.addEventListener('click', () => {
+            showSlide(Number(indicator.getAttribute('data-index')));
+        });
+    });
+
+    setInterval(() => {
+        const newIndex = (index + 1) % indicators.length;
+        showSlide(newIndex);
+    }, 5000);
+</script>
+
+</body>
+</html>

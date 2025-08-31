@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity3">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: black;
+            color: white;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            background-color: #f8f9fa;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+            margin-left: 20px;
+        }
+
+        .navbar-brand img {
+            width: 60px;
+            height: 50px;
+        }
+
+        .container {
+            margin: 30px;
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .col-sm-3 {
+            flex: 1;
+            max-width: 25%;
+            padding: 10px;
+        }
+
+        .col-sm-9 {
+            flex: 3;
+            max-width: 75%;
+            padding: 10px;
+        }
+
+        h4 {
+            margin-bottom: 10px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        ul li {
+            margin-bottom: 10px;
+            background-color: #444;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        ul li a {
+            text-decoration: none;
+            color: white;
+            display: block;
+        }
+
+        .card {
+            display: flex;
+            flex-direction: row;
+            background-color: #333;
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .card img {
+            max-height: 150px;
+            max-width: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .card-body {
+            margin-left: 15px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 15px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+        }
+
+        @media (max-width: 768px) {
+            .col-sm-3,
+            .col-sm-9 {
+                max-width: 100%;
+            }
+
+            .card {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .card-body {
+                margin-left: 0;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="navbar-brand">
+        <img th:src="@{/images/logo.png}" src="../static/images/logo.png" alt="Logo">
+    </div>
+    <div>
+        <a href="#" th:href="@{/}">Home</a>
+        <a href="#" th:href="@{/shop}">Shop</a>
+        <a href="#" sec:authorize="isAnonymous()" th:href="@{/admin}">Admin</a>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-sm-3">
+            <h4>Categories</h4>
+            <ul>
+                <li th:each="category, iStat : ${categories}">
+                    <a th:href="@{/shop/category/{id}(id=${category.id})}" th:text="${category.name}"></a>
+                </li>
+            </ul>
+        </div>
+        <!-- Products -->
+        <div class="col-sm-9">
+            <div class="card" th:each="product : ${products}">
+                <div>
+                    <img th:src="@{${'/productImages/' + product.imageName}}" th:alt="${product.name}">
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title" th:text="${product.name}"></h5>
+                    <h4>₹ <span th:text="${product.price}"></span></h4>
+                    <p th:text="${product.description}"></p>
+                    <a href="#" th:href="@{/shop/viewproduct/{id}(id=${product.id})}" class="btn">View Product</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
